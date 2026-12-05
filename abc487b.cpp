@@ -3,9 +3,16 @@ using namespace std;
 #define ll long long
 #define el '\n'
 const ll N=1e5+5;
-
+double a,b,sum;
 void solve(){
-    
+    cin>>a>>b;
+    ll ans=0;
+    while(sum<b){
+        ans++;
+        sum+=a;
+        a/=(2.0);
+    }
+    cout<<ans;
 }
 int main(){
     ios::sync_with_stdio(0);
