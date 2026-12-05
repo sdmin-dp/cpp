@@ -19,7 +19,6 @@ void dfs(ll num,ll x,ll y){
             if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
                 vis[xx][yy]=1;
                 dfs(num+1,xx,yy);
-                vis[xx][yy]=0;
             }
         }
         return;
