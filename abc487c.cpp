@@ -10,6 +10,7 @@ ll ans=LLONG_MAX;
 bool vis[N][N];
 void dfs(ll num,ll x,ll y){
     if(x==n&&y==n){
+        cerr<<ans<<" "<<num-1<<el;
         ans=min(ans,num-1);
         return;
     }
