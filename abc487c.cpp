@@ -8,7 +8,7 @@ ll n;
 ll a[N][N];
 ll ans=LLONG_MAX;
 bool vis[N][N];
-void dfs(ll num,ll lastx,ll lasty,ll x,ll y){
+void dfs(ll num,ll x,ll y){
     if(x==n&&y==n){
         ans=min(ans,num-1);
         return;
@@ -19,7 +19,7 @@ void dfs(ll num,ll lastx,ll lasty,ll x,ll y){
             ll xx=x+dx[i],yy=y+dy[i];
             if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
                 vis[xx][yy]=1;
-                dfs(num+1,x,y,xx,yy);
+                dfs(num+1,xx,yy);
                 vis[xx][yy]=0;
             }
         }
@@ -30,10 +30,10 @@ void dfs(ll num,ll lastx,ll lasty,ll x,ll y){
         if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]){
             if(num%2==1&&a[xx][yy]<a[x][y]){
                 vis[xx][yy]=1;
-                dfs(num+1,x,y,xx,yy);
+                dfs(num+1,xx,yy);
             }else if(num%2==0&&a[xx][yy]>a[x][y]){
                 vis[xx][yy]=1;
-                dfs(num+1,x,y,xx,yy);
+                dfs(num+1,xx,yy);
             }
         }
     }
@@ -45,7 +45,7 @@ void solve(){
             cin>>a[i][j];
         }
     }
-    dfs(1,0,0,1,1);
+    dfs(1,1,1);
     cout<<(ans==LLONG_MAX?-1:ans);
 }
 int main(){
