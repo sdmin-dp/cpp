@@ -6,7 +6,7 @@ const ll N=500+5;
 ll dx[]={0,1,0,-1},dy[]={1,0,-1,0};
 ll n;
 ll a[N][N];
-ll ans=LLONG_MAX;
+ll ans=1e17;
 bool vis[N][N];
 void dfs(ll num,ll x,ll y){
     if(x==n&&y==n){
@@ -49,7 +49,7 @@ void solve(){
         }
     }
     dfs(1,1,1);
-    cout<<(ans==LLONG_MAX?-1:ans);
+    cout<<(ans==1e17?-1:ans);
 }
 int main(){
     ios::sync_with_stdio(0);
