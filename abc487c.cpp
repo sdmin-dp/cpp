@@ -31,9 +31,11 @@ void dfs(ll num,ll x,ll y){
             if(num%2==1&&a[xx][yy]<a[x][y]){
                 vis[xx][yy]=1;
                 dfs(num+1,xx,yy);
+                vis[xx][yy]=0;
             }else if(num%2==0&&a[xx][yy]>a[x][y]){
                 vis[xx][yy]=1;
                 dfs(num+1,xx,yy);
+                vis[xx][yy]=0;
             }
         }
     }
