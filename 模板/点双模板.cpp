@@ -9,17 +9,17 @@ int dfn[N],low[N],s[N],top,idx,cnt,tmp;
 vector<int>dcc[N];
 vector<pair<int,int> > e[N];
 
-void dfs(int x,int lst){ // lst±íÊ¾À´±ßµÄ±àºÅ 
+void dfs(int x,int lst){ // lstï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ßµÄ±ï¿½ï¿½ 
 	dfn[x] = low[x] = ++idx;
 	s[++top] = x;
-	for(auto [y,id] : e[x]) { // id ÊÇ ÕâÌõ±ß¶ÔÓ¦µÄ±àºÅ 
-		if(lst == id) continue; // ×¢ÒâÖØ±ß 
+	for(auto [y,id] : e[x]) { // id ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß¶ï¿½Ó¦ï¿½Ä±ï¿½ï¿½ 
+		if(lst == id) continue; // ×¢ï¿½ï¿½ï¿½Ø±ï¿½ 
 		if(!dfn[y]) {
 			dfs(y,id);
 			low[x] = min(low[x], low[y]);
 			if(low[y] >= dfn[x]) {
-				// Ò»Ö±ÍËÕ»µ½y £¨°üº¬y£©
-				cnt++; // µãË«×ÜÊý 
+				// Ò»Ö±ï¿½ï¿½Õ»ï¿½ï¿½y ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½yï¿½ï¿½
+				cnt++; // ï¿½ï¿½Ë«ï¿½ï¿½ï¿½ï¿½ 
 				do {
 					tmp = s[top--];
 					dcc[cnt].pb(tmp);
@@ -36,7 +36,6 @@ void dfs(int x,int lst){ // lst±íÊ¾À´±ßµÄ±àºÅ
 		top--;
 	}
 }
-
 int main(){
 	cin >> n >> m;
 	for(int i=1;i<=m;i++) {
