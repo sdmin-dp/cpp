@@ -6,7 +6,7 @@ const ll N=5e5+5;
 ll n,m,cnt,idx;
 ll dfn[N],low[N];
 vector<ll> dcc[N];
-vector<pair<int,int> > e[N];
+vector<pair<ll,ll>> e[N];
 stack<ll> st;
 void dfs(ll x,ll lst){
     dfn[x]=low[x]=++idx;
