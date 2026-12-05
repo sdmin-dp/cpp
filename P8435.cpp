@@ -6,6 +6,7 @@ const ll N=1e5+5;
 ll n,m;
 void solve(){
     cin>>n>>m;
+    
 }
 int main(){
     ios::sync_with_stdio(0);
