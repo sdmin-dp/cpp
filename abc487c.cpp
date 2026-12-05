@@ -15,7 +15,6 @@ void dfs(ll num,ll x,ll y){
         return;
     }
     if(num==1){
-        ans=1;
         for(int i=0;i<4;i++){
             ll xx=x+dx[i],yy=y+dy[i];
             if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
