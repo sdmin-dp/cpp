@@ -3,8 +3,22 @@ using namespace std;
 #define ll long long
 #define el '\n'
 const ll N=500+5;
+ll dx[]={0,1,0,-1},dy[]={1,0,-1,0};
 ll n;
 ll a[N][N];
+ll ans=0;
+bool vis[N][N];
+void dfs(ll num,ll last,ll x,ll y){
+    if(num==1){
+        ans=1;
+        for(int i=0;i<4;i++){
+            ll xx=x+dx[i],yy=y+dy[i];
+            if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]){
+                
+            }
+        }
+    }
+}
 void solve(){
     cin>>n;
     for(int i=1;i<=n;i++){
