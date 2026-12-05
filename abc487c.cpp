@@ -22,9 +22,14 @@ void dfs(ll num,ll lastx,ll lasty,ll x,ll y){
     }
     for(int i=0;i<4;i++){
         ll xx=x+dx[i],yy=y+dy[i];
-        if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
-            vis[xx][yy]=1;
-            dfs(num+1,x,y,xx,yy);
+        if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]){
+            if(num%2==1&&a[xx][yy]<a[x][y]){
+                vis[xx][yy]=1;
+                dfs(num+1,x,y,xx,yy);
+            }else if(num%2==0&&a[xx][yy]>a[x][y]){
+                vis[xx][yy]=1;
+                dfs(num+1,x,y,xx,yy);
+            }
         }
     }
 }
