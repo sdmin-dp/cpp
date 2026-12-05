@@ -8,6 +8,7 @@ void solve(){
     cin>>a>>b;
     if(b/a>=2){
         cout<<-1;
+        return;
     }
     ll ans=0;
     while(sum<b){
