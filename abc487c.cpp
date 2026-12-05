@@ -8,14 +8,23 @@ ll n;
 ll a[N][N];
 ll ans=0;
 bool vis[N][N];
-void dfs(ll num,ll last,ll x,ll y){
+void dfs(ll num,ll lastx,ll lasty,ll x,ll y){
     if(num==1){
         ans=1;
         for(int i=0;i<4;i++){
             ll xx=x+dx[i],yy=y+dy[i];
-            if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]){
-                
+            if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
+                vis[xx][yy]=1;
+                dfs(num+1,x,y,xx,yy);
             }
+        }
+        return;
+    }
+    for(int i=0;i<4;i++){
+        ll xx=x+dx[i],yy=y+dy[i];
+        if(xx>=1&&xx<=n&&yy>=1&&yy<=n&&!vis[xx][yy]&&a[xx][yy]<a[x][y]){
+            vis[xx][yy]=1;
+            dfs(num+1,x,y,xx,yy);
         }
     }
 }
