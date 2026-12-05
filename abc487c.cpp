@@ -10,7 +10,6 @@ ll ans=1e17;
 bool vis[N][N];
 void dfs(ll num,ll x,ll y){
     if(x==n&&y==n){
-        cerr<<ans<<" "<<num<<el;
         ans=min(ans,num);
         return;
     }
