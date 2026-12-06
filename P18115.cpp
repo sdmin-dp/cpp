@@ -3,9 +3,10 @@ using namespace std;
 #define ll long long
 #define el '\n'
 const ll N=1e5+5;
-ll c,t;
-
+ll c;
+ll a,b;
 void solve(){
+    cin>>a>>b;
     
 }
 int main(){
@@ -13,8 +14,9 @@ int main(){
     cin.tie(0);cout.tie(0);
     //freopen(".in","r",stdin);
     //freopen(".out","w",stdout);
+    cin>>c;
     ll T=1;
-    //cin>>T;
+    cin>>T;
     while(T--){
         solve();
     }
