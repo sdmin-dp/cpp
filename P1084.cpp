@@ -9,6 +9,7 @@ ll A[N];
 vector<pair<ll,ll>> g[N];
 ll dep[N],up[22][N],dep2[N];
 ll dis[N];
+ll dp[N];
 void dfs(ll x,ll f){
     for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
     for(auto i:g[x]){
@@ -19,6 +20,9 @@ void dfs(ll x,ll f){
             dfs(i.first,x);
         }
     }
+}
+void dfs2(ll x,ll fa){
+    
 }
 bool check(ll mid){
     for(int i=1;i<=m;i++){
@@ -31,7 +35,7 @@ bool check(ll mid){
         }
         a[i]={u,w};
     }
-    
+
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
