@@ -5,6 +5,9 @@ using namespace std;
 const ll N=5e4+5;
 ll n,m;
 vector<pair<ll,ll>> g[N];
+void dfs(ll x,ll fa){
+    
+}
 void solve(){
     cin>>n>>m;
     for(int i=1;i<n;i++){
@@ -13,7 +16,9 @@ void solve(){
         g[u].push_back({v,w});
         g[v].push_back({u,w});
     }
-    
+    if(m==1){
+
+    }
 }
 int main(){
     ios::sync_with_stdio(0);
