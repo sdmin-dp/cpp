@@ -21,9 +21,14 @@ void dfs(ll x,ll f){
         }
     }
 }
-bool  dfs2(ll x,ll fa){
+bool dfs2(ll x,ll fa){
     if(mp.count(x)) return dp[x]=1;
-    
+    dp[x]=1;
+    for(auto i:g[x]){
+        if(i.first==fa) continue;
+        if(!dfs2(i.first,x)) dp[x]=0;
+    }
+    return dp[x];
 }
 bool check(ll mid){
     mp.clear();
@@ -37,7 +42,7 @@ bool check(ll mid){
         }
         mp[u]=w;
     }
-
+    dfs2(1,0);
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
@@ -60,6 +65,7 @@ void solve(){
     }
     cin>>m;
     for(int i=1;i<=m;i++) cin>>a[i];
+    dfs(1,0);
 }
 int main(){
     ios::sync_with_stdio(0);
