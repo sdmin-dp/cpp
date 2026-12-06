@@ -19,7 +19,7 @@ void solve(){
         if(x/i!=i) v.push_back(x/i);
         // cerr<<i<<"  "<<x/i<<el;
     }
-    ll ans=1e12;
+    ll ans=LLONG_MAX;
     for(auto d:v){
         cerr<<d<<" ";
         ll x=(a%d==0?a/d:a/d+1)*d-a;
