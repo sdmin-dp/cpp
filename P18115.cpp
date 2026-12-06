@@ -5,9 +5,20 @@ using namespace std;
 const ll N=1e5+5;
 ll c;
 ll a,b;
+
 void solve(){
     cin>>a>>b;
-    
+    ll x=abs(a-b);
+    vector<ll> v;
+    for(ll i=1;i*i<=x;i++)
+        if(x%i==0) v.push_back(i);
+        else if(x/i!=i) v.push_back(x/i);
+    ll ans=1e12;
+    for(auto d:v){
+        ll x=(d%a==0?d/a:d/a+1)*d-a;
+        ans=min(ans,a/__gcd(a+x,b+x)*b);
+    }
+    cout<<ans;
 }
 int main(){
     ios::sync_with_stdio(0);
