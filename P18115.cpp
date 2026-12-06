@@ -8,6 +8,10 @@ ll a,b;
 
 void solve(){
     cin>>a>>b;
+    if(a==b){
+        cout<<a<<el;
+        return;
+    }
     ll x=abs(a-b);
     vector<ll> v;
     for(ll i=1;i*i<=x;i++){
