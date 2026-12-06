@@ -4,7 +4,8 @@ using namespace std;
 #define el '\n'
 const ll N=5e4+5;
 ll n,m;
-ll a[N],A[N];
+pair<ll,ll> a[N];
+ll A[N];
 vector<pair<ll,ll>> g[N];
 ll dep[N],up[22][N],dep2[N];
 ll dis[N];
@@ -23,11 +24,14 @@ bool check(ll mid){
     for(int i=1;i<=m;i++){
         ll u=A[i],w=mid;
         for(int j=20;j>=0;j++){
-            if(dep2[u]-dep2[up[j][i]]>w){
-                
+            if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w){
+                w-=(dep2[u]-dep2[up[j][u]]);
+                u=up[j][u];
             }
         }
+        a[i]={u,w};
     }
+    
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
@@ -49,10 +53,7 @@ void solve(){
         g[v].push_back({u,w});
     }
     cin>>m;
-    for(int i=1;i<=m;i++){
-        cin>>a[i];
-        A[i]=a[i];
-    }
+    for(int i=1;i<=m;i++) cin>>A[i];
 }
 int main(){
     ios::sync_with_stdio(0);
