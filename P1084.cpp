@@ -4,12 +4,12 @@ using namespace std;
 #define el '\n'
 const ll N=5e4+5;
 ll n,m;
-pair<ll,ll> a[N];
-ll A[N];
+ll a[N];
 vector<pair<ll,ll>> g[N];
 ll dep[N],up[22][N],dep2[N];
 ll dis[N];
 ll dp[N];
+map<ll,ll> mp;
 void dfs(ll x,ll f){
     for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
     for(auto i:g[x]){
@@ -21,19 +21,21 @@ void dfs(ll x,ll f){
         }
     }
 }
-void dfs2(ll x,ll fa){
+bool  dfs2(ll x,ll fa){
+    if(mp.count(x)) return dp[x]=1;
     
 }
 bool check(ll mid){
+    mp.clear();
     for(int i=1;i<=m;i++){
-        ll u=A[i],w=mid;
+        ll u=a[i],w=mid;
         for(int j=20;j>=0;j++){
             if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w){
                 w-=(dep2[u]-dep2[up[j][u]]);
                 u=up[j][u];
             }
         }
-        a[i]={u,w};
+        mp[u]=w;
     }
 
 }
@@ -57,7 +59,7 @@ void solve(){
         g[v].push_back({u,w});
     }
     cin>>m;
-    for(int i=1;i<=m;i++) cin>>A[i];
+    for(int i=1;i<=m;i++) cin>>a[i];
 }
 int main(){
     ios::sync_with_stdio(0);
