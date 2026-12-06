@@ -36,7 +36,7 @@ bool check(ll mid){
                 w-=(dep2[u]-dep2[up[j][u]]),u=up[j][u];
         mp[u]=w;
     }
-    dfs2(1,0);
+    // dfs2(1,0);
     vector<ll> one;
     for(auto i:g[1]){
         if(mp.count(i.first)&&mp[i.first]>2*i.second){
