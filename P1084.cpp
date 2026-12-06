@@ -3,13 +3,9 @@ using namespace std;
 #define ll long long
 #define el '\n'
 const ll N=5e4+5;
-ll n,m;
-ll a[N];
-vector<pair<ll,ll>> g[N];
-ll dep[N],up[22][N],dep2[N];
-ll dis[N];
-ll dp[N];
+ll n,m,a[N],dep[N],up[22][N],dep2[N],dis[N],dp[N];
 map<ll,ll> mp;
+vector<pair<ll,ll>> g[N];
 void dfs(ll x,ll f){
     for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
     for(auto i:g[x]){
@@ -34,26 +30,22 @@ bool check(ll mid){
     mp.clear();
     for(int i=1;i<=m;i++){
         ll u=a[i],w=mid;
-        for(int j=20;j>=0;j++){
-            if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w){
-                w-=(dep2[u]-dep2[up[j][u]]);
-                u=up[j][u];
-            }
-        }
+        for(int j=20;j>=0;j++)
+            if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w)
+                w-=(dep2[u]-dep2[up[j][u]]),u=up[j][u];
         mp[u]=w;
     }
     dfs2(1,0);
+    for(auto i:g[1]){
+        
+    }
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
     while(l<=r){
         mid=(l+r)/2;
-        if(check(mid)){
-            ans=mid;
-            r=mid-1;
-        }else{
-            l=mid+1;
-        }
+        if(check(mid)) ans=mid,r=mid-1;
+        else l=mid+1;
     }
 }
 void solve(){
