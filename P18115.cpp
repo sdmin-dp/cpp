@@ -13,7 +13,7 @@ void solve(){
     for(ll i=1;i*i<=x;i++){
         if(x%i==0) v.push_back(i);
         else if(x/i!=i) v.push_back(x/i);
-        cerr<<i<<"  "<<x/i;
+        cerr<<i<<"  "<<x/i<<el;
     }
     ll ans=1e12;
     for(auto d:v){
