@@ -29,13 +29,13 @@ bool dfs2(ll x,ll fa){
 }
 bool check(ll mid){
     mp.clear();
-    // for(int i=1;i<=m;i++){
-    //     ll u=a[i],w=mid;
-    //     for(int j=20;j>=0;j++)
-    //         if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w)
-    //             w-=(dep2[u]-dep2[up[j][u]]),u=up[j][u];
-    //     mp[u]=w;
-    // }
+    for(int i=1;i<=m;i++){
+        ll u=a[i],w=mid;
+        for(int j=20;j>=0;j--)
+            if(dep[up[j][u]]>=2&&dep2[u]-dep2[up[j][u]]<=w)
+                w-=(dep2[u]-dep2[up[j][u]]),u=up[j][u];
+        mp[u]=w;
+    }
     dfs2(1,0);
     vector<ll> one;
     for(auto i:g[1]){
