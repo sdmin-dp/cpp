@@ -7,6 +7,11 @@ ll n,m;
 ll a[N];
 vector<pair<ll,ll>> g[N];
 ll dis[N];
+void dfs(ll x,ll f){
+    dep[x]=dep[f]+1;up[0][x]=f;
+    for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
+    for(auto i:g[x]) if(i!=f) dfs(i,x);
+}
 void dfs(){
     
 }
