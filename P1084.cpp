@@ -42,6 +42,7 @@ bool check(ll mid){
         if(mp.count(i.first)&&mp[i.first]>2*i.second)
             one.push_back(mp[i.first]-i.second);
     sort(one.begin(),one.end(),greater<ll>());
+    sort(g[1].begin(),g[1].end(),cmp);
     for(auto i:g[1]){
         if(!mp.count(i.first)){
             
