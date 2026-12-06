@@ -36,9 +36,11 @@ bool check(ll mid){
         mp[u]=w;
     }
     dfs2(1,0);
-    for(auto i:g[1]){
-        
-    }
+    vector<ll> one;
+    for(auto i:g[1])
+        if(mp[i.first]>2*i.second)
+            one.push_back(mp[i.first]-i.second);
+    
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
