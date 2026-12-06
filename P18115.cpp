@@ -17,8 +17,9 @@ void solve(){
     }
     ll ans=1e12;
     for(auto d:v){
-        cerr<<d<<el;
+        cerr<<d<<" ";
         ll x=(a%d==0?a/d:a/d+1)*d-a;
+        cerr<<x<<el;
         ans=min(ans,(a+x)/__gcd(a+x,b+x)*(b+x));
     }
     cout<<ans<<el;
