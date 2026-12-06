@@ -6,6 +6,13 @@ const ll N=5e4+5;
 ll n,m;
 ll a[N];
 vector<pair<ll,ll>> g[N];
+void ef(){
+    ll l=1,r=1e9,mid,ans;
+    while(l<=r){
+        mid=(l+r)/2;
+        
+    }
+}
 void solve(){
     cin>>n;
     for(int i=1;i<n;i++){
