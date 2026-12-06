@@ -28,7 +28,7 @@ bool dfs2(ll x,ll fa){
     return dp[x];
 }
 bool check(ll mid){
-    // mp.clear();
+    mp.clear();
     // for(int i=1;i<=m;i++){
     //     ll u=a[i],w=mid;
     //     for(int j=20;j>=0;j++)
@@ -36,30 +36,30 @@ bool check(ll mid){
     //             w-=(dep2[u]-dep2[up[j][u]]),u=up[j][u];
     //     mp[u]=w;
     // }
-    // dfs2(1,0);
-    // vector<ll> one;
-    // for(auto i:g[1]){
-    //     if(mp.count(i.first)&&mp[i.first]>2*i.second){
-    //         one.push_back(mp[i.first]-i.second);
-    //         for(auto j:g[i.first]){
-    //             if(dp[j.first]==0){
-    //                 dp[i.first]=0;
-    //                 break;
-    //             }
-    //         }
-    //     }
-    // }
-    // sort(one.begin(),one.end(),greater<ll>());
-    // sort(g[1].begin(),g[1].end(),cmp);
-    // ll id=0;
-    // for(auto i:g[1]){
-    //     if(!dp[i.first]){
-    //         if(one[id++]<i.second){
-    //             return 0;
-    //         }
-    //     }
-    // }
-    // return 1;
+    dfs2(1,0);
+    vector<ll> one;
+    for(auto i:g[1]){
+        if(mp.count(i.first)&&mp[i.first]>2*i.second){
+            one.push_back(mp[i.first]-i.second);
+            for(auto j:g[i.first]){
+                if(dp[j.first]==0){
+                    dp[i.first]=0;
+                    break;
+                }
+            }
+        }
+    }
+    sort(one.begin(),one.end(),greater<ll>());
+    sort(g[1].begin(),g[1].end(),cmp);
+    ll id=0;
+    for(auto i:g[1]){
+        if(!dp[i.first]){
+            if(one[id++]<i.second){
+                return 0;
+            }
+        }
+    }
+    return 1;
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
