@@ -2,11 +2,19 @@
 using namespace std;
 #define ll long long
 #define el '\n'
-const ll N=1e5+5;
-ll n;
+const ll N=5e4+5;
+ll n,m;
+ll a[N];
 vector<pair<ll,ll>> g[N];
 void solve(){
-    
+    cin>>n;
+    for(int i=1;i<n;i++){
+        ll u,v,w;cin>>u>>v>>w;
+        g[u].push_back({v,w});
+        g[v].push_back({u,w});
+    }
+    cin>>m;
+    for(int i=1;i<=m;i++) cin>>a[i];
 }
 int main(){
     ios::sync_with_stdio(0);
