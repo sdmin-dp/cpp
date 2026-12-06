@@ -6,8 +6,12 @@ const ll N=5e4+5;
 ll n,m;
 ll a[N];
 vector<pair<ll,ll>> g[N];
-bool check(ll mid){
+ll dis[N];
+void dfs(){
     
+}
+bool check(ll mid){
+
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
