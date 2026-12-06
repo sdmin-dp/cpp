@@ -6,6 +6,7 @@ const ll N=5e4+5;
 ll n,m,a[N],dep[N],up[22][N],dep2[N],dis[N],dp[N];
 map<ll,ll> mp;
 vector<pair<ll,ll>> g[N];
+bool cmp(pair<ll,ll> x,pair<ll,ll> y){return x.second>y.second;}
 void dfs(ll x,ll f){
     for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
     for(auto i:g[x]){
@@ -38,9 +39,14 @@ bool check(ll mid){
     dfs2(1,0);
     vector<ll> one;
     for(auto i:g[1])
-        if(mp[i.first]>2*i.second)
+        if(mp.count(i.first)&&mp[i.first]>2*i.second)
             one.push_back(mp[i.first]-i.second);
-    
+    sort(one.begin(),one.end(),greater<ll>());
+    for(auto i:g[1]){
+        if(!mp.count(i.first)){
+            
+        }
+    }
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
