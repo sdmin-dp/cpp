@@ -38,17 +38,28 @@ bool check(ll mid){
     }
     dfs2(1,0);
     vector<ll> one;
-    for(auto i:g[1])
-        if(mp.count(i.first)&&mp[i.first]>2*i.second)
+    for(auto i:g[1]){
+        if(mp.count(i.first)&&mp[i.first]>2*i.second){
             one.push_back(mp[i.first]-i.second);
+            for(auto j:g[i.first]){
+                if(dp[j.first]==0){
+                    dp[i.first]=0;
+                    break;
+                }
+            }
+        }
+    }
     sort(one.begin(),one.end(),greater<ll>());
     sort(g[1].begin(),g[1].end(),cmp);
     ll id=0;
     for(auto i:g[1]){
         if(!dp[i.first]){
-            
+            if(one[id++]<i.second){
+                return 0;
+            }
         }
     }
+    return 1;
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
@@ -57,6 +68,7 @@ void ef(){
         if(check(mid)) ans=mid,r=mid-1;
         else l=mid+1;
     }
+    cout<<ans;
 }
 void solve(){
     cin>>n;
@@ -68,6 +80,7 @@ void solve(){
     cin>>m;
     for(int i=1;i<=m;i++) cin>>a[i];
     dfs(1,0);
+    ef();
 }
 int main(){
     ios::sync_with_stdio(0);
