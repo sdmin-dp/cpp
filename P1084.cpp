@@ -43,8 +43,9 @@ bool check(ll mid){
             one.push_back(mp[i.first]-i.second);
     sort(one.begin(),one.end(),greater<ll>());
     sort(g[1].begin(),g[1].end(),cmp);
+    ll id=0;
     for(auto i:g[1]){
-        if(!mp.count(i.first)){
+        if(!dp[i.first]){
             
         }
     }
