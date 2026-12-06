@@ -6,23 +6,21 @@ const ll N=5e4+5;
 ll n,m;
 ll a[N];
 vector<pair<ll,ll>> g[N];
-ll dep[N],up[22][N];
+ll dep[N],up[22][N],dep2[N];
 ll dis[N];
 void dfs(ll x,ll f){
-    up[0][x]=f;
     for(int i=1;i<20;i++) up[i][x]=up[i-1][up[i-1][x]];
     for(auto i:g[x]){
         if(i.first!=f){
-            dep[i.first]=dep[x]+i.second;
+            dep2[i.first]=dep2[x]+i.second;
+            dep[i.first]=dep[x]+1;
+            up[0][i.first]=x;
             dfs(i.first,x);
         }
     }
 }
-void dfs(){
-    
-}
 bool check(ll mid){
-
+    
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
