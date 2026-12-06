@@ -17,13 +17,10 @@ void solve(){
     for(ll i=1;i*i<=x;i++){
         if(x%i==0) v.push_back(i);
         if(x/i!=i) v.push_back(x/i);
-        // cerr<<i<<"  "<<x/i<<el;
     }
     ll ans=LLONG_MAX;
     for(auto d:v){
-        cerr<<d<<" ";
         ll x=(a%d==0?a/d:a/d+1)*d-a;
-        cerr<<x<<" "<<(a+x)/__gcd(a+x,b+x)*(b+x)<<el;
         ans=min(ans,(a+x)/__gcd(a+x,b+x)*(b+x));
     }
     cout<<ans<<el;
