@@ -10,9 +10,11 @@ void solve(){
     cin>>a>>b;
     ll x=abs(a-b);
     vector<ll> v;
-    for(ll i=1;i*i<=x;i++)
+    for(ll i=1;i*i<=x;i++){
         if(x%i==0) v.push_back(i);
         else if(x/i!=i) v.push_back(x/i);
+        cerr<<i<<"  "<<x/i;
+    }
     ll ans=1e12;
     for(auto d:v){
         cerr<<d<<el;
