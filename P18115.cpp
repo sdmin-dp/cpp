@@ -19,7 +19,7 @@ void solve(){
     for(auto d:v){
         cerr<<d<<" ";
         ll x=(a%d==0?a/d:a/d+1)*d-a;
-        cerr<<x<<el;
+        cerr<<x<<" "<<(a+x)/__gcd(a+x,b+x)*(b+x)<<el;
         ans=min(ans,(a+x)/__gcd(a+x,b+x)*(b+x));
     }
     cout<<ans<<el;
