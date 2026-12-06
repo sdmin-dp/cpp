@@ -6,11 +6,19 @@ const ll N=5e4+5;
 ll n,m;
 ll a[N];
 vector<pair<ll,ll>> g[N];
+bool check(ll mid){
+    
+}
 void ef(){
     ll l=1,r=1e9,mid,ans;
     while(l<=r){
         mid=(l+r)/2;
-        
+        if(check(mid)){
+            ans=mid;
+            r=mid-1;
+        }else{
+            l=mid+1;
+        }
     }
 }
 void solve(){
