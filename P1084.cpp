@@ -20,7 +20,9 @@ void dfs(ll x,ll f){
     }
 }
 bool check(ll mid){
-    
+    for(int i=1;i<=m;i++){
+        
+    }
 }
 void ef(){
     ll l=1,r=1e9,mid,ans;
