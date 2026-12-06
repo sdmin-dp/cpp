@@ -79,7 +79,7 @@ void solve(){
     }
     cin>>m;
     for(int i=1;i<=m;i++) cin>>a[i];
-    // dfs(1,0);
+    dfs(1,0);
     // ef();
 }
 int main(){
