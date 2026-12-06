@@ -80,7 +80,7 @@ void solve(){
     cin>>m;
     for(int i=1;i<=m;i++) cin>>a[i];
     // dfs(1,0);
-    ef();
+    // ef();
 }
 int main(){
     ios::sync_with_stdio(0);
