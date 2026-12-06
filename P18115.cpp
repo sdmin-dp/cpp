@@ -18,7 +18,7 @@ void solve(){
         ll x=(d%a==0?d/a:d/a+1)*d-a;
         ans=min(ans,a/__gcd(a+x,b+x)*b);
     }
-    cout<<ans;
+    cout<<ans<<el;
 }
 int main(){
     ios::sync_with_stdio(0);
