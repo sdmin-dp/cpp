@@ -65,8 +65,8 @@ void ef(){
     ll l=1,r=1e9,mid,ans;
     while(l<=r){
         mid=(l+r)/2;
-        // if(check(mid)) ans=mid,r=mid-1;
-        // else l=mid+1;
+        /*if(check(mid)) ans=mid,r=mid-1;
+        else*/ l=mid+1;
     }
     cout<<ans;
 }
